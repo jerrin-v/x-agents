@@ -21,9 +21,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- extension-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Mon 28 Dec 2026, 3:52:29 PM UAE<br><sub>Mon 28 Dec 2026, 11:52:29 AM UTC</sub> | Agent and token history is kept in the cloud, also after a chat is deleted or archived | v1.0.25 | [`80c8312`](https://github.com/jerrin-v/x-agents/commit/80c831245ed324b96690a47838745f0604b8f732) |
 | Mon 28 Dec 2026, 11:23:34 AM UAE<br><sub>Mon 28 Dec 2026, 7:23:34 AM UTC</sub> | Settings page in three tabs, open chats without agents count as 0 | v1.0.24 | `59d5b88` |
 | Fri 25 Dec 2026, 10:24:38 PM UAE<br><sub>Fri 25 Dec 2026, 6:24:38 PM UTC</sub> | Counts running agents in working chats (switch), days start at local midnight | v1.0.23 | `506d09c` |
-| Fri 25 Dec 2026, 12:57:09 PM UAE<br><sub>Fri 25 Dec 2026, 8:57:09 AM UTC</sub> | Tells the site when a sync starts, and saves after every sync | v1.0.22 | `b0fbdb3` |
 <!-- extension-updates:end -->
 
 - `extension/x-agents-sync.zip.age`: the whole extension (code, `seed.json`, icons, user guide PDF), sealed with the same public key as the site's backup (`keys/backup-recipient.txt`). It opens only with my key.
