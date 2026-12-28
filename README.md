@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Mon 28 Dec 2026, 4:07:12 PM UAE<br><sub>Mon 28 Dec 2026, 12:07:12 PM UTC</sub> | The 30-day chat graph keeps the days of removed chats | v1.4.14 | [`859f0b3`](https://github.com/jerrin-v/x-agents/commit/859f0b3fe0a314dcf80635bcdf8e32b97f84a24f) |
 | Mon 28 Dec 2026, 3:52:49 PM UAE<br><sub>Mon 28 Dec 2026, 11:52:49 AM UTC</sub> | Removed chats keep their agents and tokens in the totals and graphs | v1.4.13 | [`01f46c0`](https://github.com/jerrin-v/x-agents/commit/01f46c0afaf51c6fd4285e572f5f6f94edd41acf) |
 | Sat 26 Dec 2026, 10:48:22 AM UAE<br><sub>Sat 26 Dec 2026, 6:48:22 AM UTC</sub> | The site's icon matches X Vault (dark rounded tile, yellow X) | v1.4.12 | `47d08d1` |
-| Sat 26 Dec 2026, 10:45:10 AM UAE<br><sub>Sat 26 Dec 2026, 6:45:10 AM UTC</sub> | The site's icon is now real files, so browsers can keep it for bookmarks | v1.4.11 | `4349774` |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates
