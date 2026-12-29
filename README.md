@@ -21,9 +21,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- extension-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Tue 29 Dec 2026, 6:12:09 PM UAE<br><sub>Tue 29 Dec 2026, 2:12:09 PM UTC</sub> | Long syncs always finish, failed ones retry, and agents that go on after a reply are counted | v1.0.28 | [`59b96c3`](https://github.com/jerrin-v/x-agents/commit/59b96c39cf528de55819226c56420362476e8554) |
 | Mon 28 Dec 2026, 4:32:44 PM UAE<br><sub>Mon 28 Dec 2026, 12:32:44 PM UTC</sub> | Blocks keep the tokens of removed chats | v1.0.27 | [`603dba0`](https://github.com/jerrin-v/x-agents/commit/603dba0b2effdd2690abaa999ee2ab29213b2a8b) |
 | Mon 28 Dec 2026, 4:06:52 PM UAE<br><sub>Mon 28 Dec 2026, 12:06:52 PM UTC</sub> | The history also keeps how many chats were used each day | v1.0.26 | [`128e803`](https://github.com/jerrin-v/x-agents/commit/128e803bc29409df735c90abea9b090180f04dd1) |
-| Mon 28 Dec 2026, 3:52:29 PM UAE<br><sub>Mon 28 Dec 2026, 11:52:29 AM UTC</sub> | Agent and token history is kept in the cloud, also after a chat is deleted or archived | v1.0.25 | [`80c8312`](https://github.com/jerrin-v/x-agents/commit/80c831245ed324b96690a47838745f0604b8f732) |
 <!-- extension-updates:end -->
 
 - `extension/x-agents-sync.zip.age`: the whole extension (code, `seed.json`, icons, user guide PDF), sealed with the same public key as the site's backup (`keys/backup-recipient.txt`). It opens only with my key.
