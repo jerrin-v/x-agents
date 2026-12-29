@@ -16,6 +16,8 @@
 // (ECDH P-256); its private key is derived from SITE_BACKUP_KEY (HKDF, so the backup key itself is never exposed), wrapped
 // with the content key and put in the page, so only signed-in viewers can open the snapshot. The public key is published
 // as snapshot-key.json for the extension. Without SITE_BACKUP_KEY the site is built as before, without live data.
+// To cut off someone who holds an old page and its password: change the password AND raise "keyVersion" in tools/live.json
+// (v1.4.16; absent or 1 = the key as before), publish, then press SYNC NOW so the extension fetches the new public key.
 // Secrets are read from the environment only and are never printed or written to disk.
 import { createCipheriv, createECDH, createHash, hkdfSync, pbkdf2Sync, randomBytes } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -56,9 +58,10 @@ const b64u = b => Buffer.from(b).toString('base64url');
 let live = null;
 const liveCfgPath = new URL('./live.json', import.meta.url);
 if (process.env.SITE_BACKUP_KEY && existsSync(liveCfgPath)) {
-  const cfg = JSON.parse(readFileSync(liveCfgPath, 'utf8'));
+  const cfg = JSON.parse(readFileSync(liveCfgPath, 'utf8')), kv = cfg.keyVersion ?? 1;
+  if (!Number.isSafeInteger(kv) || kv < 1) { console.error('tools/live.json: keyVersion must be a whole number, 1 or more.'); process.exit(1); }
   for (let i = 0; i < 32 && !live; i++) {
-    const d = Buffer.from(hkdfSync('sha256', process.env.SITE_BACKUP_KEY.trim(), 'agent-hq live', 'snapshot key v1/' + i, 32));
+    const d = Buffer.from(hkdfSync('sha256', process.env.SITE_BACKUP_KEY.trim(), 'agent-hq live', 'snapshot key v' + kv + '/' + i, 32));
     const n = BigInt('0x' + d.toString('hex')); if (n === 0n || n >= N256) continue;
     const ec = createECDH('prime256v1'); ec.setPrivateKey(d); const pub = ec.getPublicKey();
     live = { cfg, pub, jwk: { kty: 'EC', crv: 'P-256', x: b64u(pub.subarray(1, 33)), y: b64u(pub.subarray(33, 65)), d: b64u(d), ext: true } };

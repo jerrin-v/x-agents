@@ -437,7 +437,7 @@
       const o = { x:X + 5, y:by + 4, z:3.4 }; [[0, 0], [4, 0], [1, 1], [3, 1], [2, 2], [1, 3], [3, 3], [0, 4], [4, 4]].forEach(([i, j], k) => { if (!RM && t < .6 + k * .05) return;
         const sl = Math.floor(tt * .7 + k * 1.37), r = Math.abs(Math.sin(sl * 12.9898 + k * 78.233) * 43758.5453 % 1), q = RM ? 1 : .45 + .55 * Math.abs(Math.sin(tt * (.5 + k * .13) + k));
         c.globalAlpha = q; c.fillStyle = RM ? '#7FDCE0' : COLS[Math.floor(r * 4) % 4]; c.fillRect(o.x + i * o.z, o.y + j * o.z, o.z - 1, o.z - 1); }); c.globalAlpha = 1;
-      if (!RM) requestAnimationFrame(frame); }
+      if (!RM && cv.isConnected) requestAnimationFrame(frame); /* v1.4.16: not after sign-in */ }
     addEventListener('resize', () => { L = null; if (RM) requestAnimationFrame(frame); });
     if (document.fonts && document.fonts.load) document.fonts.load('500 18px Barlow').then(() => { if (RM) requestAnimationFrame(frame); }, () => {});
     requestAnimationFrame(frame);
@@ -450,7 +450,7 @@
       lock.querySelectorAll('.hql-pad button, .hql-brand .hq-logo').forEach(el => set(el, 'g-p', rnd(.45, 1.5)));
       set(document.getElementById('hqlBuilt'), 'g-b', rnd(.9, 1.6));
       setTimeout(() => lock.classList.remove('gi'), 2600); } })();
-  const SK = 'hq_gh_key', RK = 'hq_gh_rem';
+  const SK = 'hq_gh_key', RK = 'hq_gh_rem', LK = 'hq_gh_lock'; /* v1.4.16: LK = time of the last LOCK; sign-ins of this browser older than that are over */
   const $ = id => document.getElementById(id);
   const lock = $('hqLock'), field = $('hqlCode'), cells = [...lock.querySelectorAll('.hql-cell')], status = $('hqlStatus');
   const goBtn = lock.querySelector('[data-k="go"]'), pw = $('hqlPw'), pwGo = $('hqlPwGo'), rem = $('hqlRem'), user = $('hqlUser');
@@ -471,10 +471,10 @@
   const midnight = () => { const d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); };
   const forget = () => { try { sessionStorage.removeItem(SK); localStorage.removeItem(RK); } catch (e) {} };
   function stored() { try {
-    let s = sessionStorage.getItem(SK); if (s) { s = JSON.parse(s); if (s.s === P.s) return s.k; }
+    let s = sessionStorage.getItem(SK); if (s) { s = JSON.parse(s); if (s.s === P.s && !(+localStorage.getItem(LK) > (s.t || 0))) return s.k; }
     let r = localStorage.getItem(RK); if (r) { r = JSON.parse(r); if (r.s === P.s && r.e > Date.now()) return r.k; localStorage.removeItem(RK); }
   } catch (e) {} return null; }
-  function keep(k, remember) { try { sessionStorage.setItem(SK, JSON.stringify({ s:P.s, k })); if (remember) localStorage.setItem(RK, JSON.stringify({ s:P.s, k, e:midnight() })); } catch (e) {} }
+  function keep(k, remember) { try { sessionStorage.setItem(SK, JSON.stringify({ s:P.s, k, t:Date.now() })); if (remember) localStorage.setItem(RK, JSON.stringify({ s:P.s, k, e:midnight() })); } catch (e) {} }
   async function pbk(p, salt) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']);
     return new Uint8Array(await crypto.subtle.deriveBits({ name:'PBKDF2', salt, iterations:P.i, hash:'SHA-256' }, base, 256)); }
   /* user mode: derive this user's key from "username + password", then unwrap the site key from one of the slots */
@@ -492,16 +492,23 @@
      snapshot key (payload q, wrapped with the same key); if that fails, roster.json.enc as before. */
   function hqShim(k, q, f) {
     if (q && f) window.hqLive = f; /* the page's SYNC NOW button writes its request next to this doc */
-    var of = window.fetch.bind(window), K = null, S = null, te = new TextEncoder(), sub = crypto.subtle;
+    /* v1.4.16: LOCK also locks the other open tabs, and a board brought back by the Back button after LOCK goes to the sign-in page */
+    function relock() { document.body.hidden = true; location.replace(location.pathname); }
+    function isOut() { try { var s = JSON.parse(sessionStorage.getItem('hq_gh_key')), r = JSON.parse(localStorage.getItem('hq_gh_rem')), l = +localStorage.getItem('hq_gh_lock');
+      return !(s && !(l > (s.t || 0)) || r && r.e > Date.now()); } catch (e) { return true; } }
+    window.addEventListener('storage', function (e) { if (e.key === 'hq_gh_lock' && e.newValue) relock(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && isOut()) relock(); });
+    var of = window.fetch.bind(window), G = null, K = null, S = null, te = new TextEncoder(), sub = crypto.subtle;
     function ub(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
     function key() { return K || (K = sub.importKey('raw', ub(k), 'AES-GCM', false, ['decrypt'])); }
     function gcm(K, a) { return sub.decrypt({ name: 'AES-GCM', iv: a.slice(0, 12) }, K, a.slice(12)); }
     function json(p) { return new Response(p, { status: 200, headers: { 'Content-Type': 'application/json' } }); }
     function snapKey() { return S || (S = key().then(function (K) { return gcm(K, ub(q)); }).then(function (j) {
       return sub.importKey('jwk', JSON.parse(new TextDecoder().decode(j)), { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']); })); }
-    function fromEnc(base) { return of(base + '.enc?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) return r;
+    function tmo() { var ms = G ? 2e4 : 6e4, c; try { return AbortSignal.timeout(ms); } catch (e) { try { c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; } catch (er) { return undefined; } } } /* v1.4.16: a read that hangs is given up (20 s; the very first one 60 s) */
+    function fromEnc(base) { return of(base + '.enc?_=' + Date.now(), { cache: 'no-store', signal: tmo() }).then(function (r) { if (!r.ok) return r;
       return r.arrayBuffer().then(function (b) { return key().then(function (K) { return gcm(K, new Uint8Array(b)); }).then(json); }); }); }
-    function fromLive() { return of(f, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('live ' + r.status); return r.json(); }).then(function (doc) {
+    function fromLive() { return of(f, { cache: 'no-store', signal: tmo() }).then(function (r) { if (!r.ok) throw new Error('live ' + r.status); return r.json(); }).then(function (doc) {
       var F = doc.fields || {}, e = ub(F.e.stringValue), d = ub(F.d.stringValue);
       return Promise.all([snapKey(), sub.importKey('raw', e, { name: 'ECDH', namedCurve: 'P-256' }, false, [])])
         .then(function (x) { return sub.deriveBits({ name: 'ECDH', public: x[1] }, x[0], 256); })
@@ -509,12 +516,12 @@
         .then(function (h) { return sub.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: e, info: te.encode('agent-hq snapshot v1') }, h, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
         .then(function (A) { return gcm(A, d); })
         .then(function (p) { return F.z && F.z.booleanValue ? new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : p; })
-        .then(json); }); }
+        .then(function (p) { G = p; return json(p); }); }); }
     window.fetch = function (u, o) { var s = typeof u === 'string' ? u : (u && u.url) || String(u), x;
       try { x = new URL(s, location.href); } catch (e) { return of(u, o); }
       if (x.origin !== location.origin || !/\.json$/.test(x.pathname)) return of(u, o);
       var base = x.href.split('#')[0].split('?')[0];
-      if (q && f && /\/roster\.json$/.test(x.pathname)) return fromLive().catch(function (e) { console.warn('X Agents: live data unavailable, using the published copy', e); return fromEnc(base); });
+      if (q && f && /\/roster\.json$/.test(x.pathname)) return fromLive().catch(function (e) { console.warn('X Agents: live data unavailable, using the ' + (G ? 'last' : 'published') + ' copy', e); return G ? json(G) : fromEnc(base); /* v1.4.16: the last good live copy first */ });
       return fromEnc(base); };
   }
   const boot = k => '<script>(' + hqShim.toString() + ')(' + [k, P.q || '', P.f || ''].map(v => JSON.stringify(v)).join(',') + ');<\/script>';
@@ -563,7 +570,7 @@
     else if (e.key === 'Backspace') { e.preventDefault(); setCode(field.value.slice(0, -1)); }
   }, true);
 
-  if (/[?&]signout\b/.test(location.search)) { forget(); history.replaceState(null, '', location.pathname + location.hash); }
+  if (/[?&]signout\b/.test(location.search)) { forget(); try { localStorage.setItem(LK, Date.now()); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); }
   if (!codeMode) say(idle);
   paint();
   const k0 = stored();
