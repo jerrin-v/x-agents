@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Fri 01 Jan 2027, 12:54:56 PM UAE<br><sub>Fri 01 Jan 2027, 8:54:56 AM UTC</sub> | Agents today is never below the agents running now | v1.4.17 | [`faf5641`](https://github.com/jerrin-v/x-agents/commit/faf5641250b350747920f80c625c46e51db33aed) |
 | Tue 29 Dec 2026, 6:12:28 PM UAE<br><sub>Tue 29 Dec 2026, 2:12:28 PM UTC</sub> | Safer LOCK, no old data after a failed read, hidden names stay hidden and agent counts fixed | v1.4.16 | [`adc69b6`](https://github.com/jerrin-v/x-agents/commit/adc69b60d80d4d04668b8a5da69e068a6a24b069) |
 | Mon 28 Dec 2026, 4:33:03 PM UAE<br><sub>Mon 28 Dec 2026, 12:33:03 PM UTC</sub> | Each block keeps the tokens of its removed chats | v1.4.15 | [`405022d`](https://github.com/jerrin-v/x-agents/commit/405022d61ecd26fa7d144664773a8ad43db8d801) |
-| Mon 28 Dec 2026, 4:07:12 PM UAE<br><sub>Mon 28 Dec 2026, 12:07:12 PM UTC</sub> | The 30-day chat graph keeps the days of removed chats | v1.4.14 | [`859f0b3`](https://github.com/jerrin-v/x-agents/commit/859f0b3fe0a314dcf80635bcdf8e32b97f84a24f) |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates
