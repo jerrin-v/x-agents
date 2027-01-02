@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Sat 02 Jan 2027, 1:39:38 PM UAE<br><sub>Sat 02 Jan 2027, 9:39:38 AM UTC</sub> | A chat opens on its own block, no label over its row | v1.4.25 | [`d0a03f8`](https://github.com/jerrin-v/x-agents/commit/d0a03f8166e2cea9b94fe75df8435413f35d5483) |
 | Sat 02 Jan 2027, 12:50:37 PM UAE<br><sub>Sat 02 Jan 2027, 8:50:37 AM UTC</sub> | Closing a popup centres the view in Block & Node | v1.4.23 | [`e4695fa`](https://github.com/jerrin-v/x-agents/commit/e4695fa129c7e1c90860802716393a33516655ba) |
 | Sat 02 Jan 2027, 12:32:37 PM UAE<br><sub>Sat 02 Jan 2027, 8:32:37 AM UTC</sub> | Block popups and a back button in both modes | v1.4.22 | [`206048d`](https://github.com/jerrin-v/x-agents/commit/206048db672672e8eb50274db5c36de28577af04) |
-| Fri 01 Jan 2027, 12:54:56 PM UAE<br><sub>Fri 01 Jan 2027, 8:54:56 AM UTC</sub> | Agents today is never below the agents running now | v1.4.17 | [`faf5641`](https://github.com/jerrin-v/x-agents/commit/faf5641250b350747920f80c625c46e51db33aed) |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates
